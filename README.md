@@ -12,6 +12,10 @@
 
 *Real application screenshot cropped to the first screen, not a mockup. The full capture is [also committed](docs/screenshots/real-samples-kokoro-desktop.png), and the rendered values are saved in [`results/try_samples_real.json`](results/try_samples_real.json). The six demo clips are hand-picked test-split clips, not a benchmark.*
 
+## Demo video
+
+Demo video: link coming with the #BuiltOnVast post. The narration is a text-to-speech voice. Analysis waits are trimmed, except the Opus 16 kbps scene, which is one unbroken take.
+
 | At a glance | Answer |
 | :--- | :--- |
 | What it detects | Synthetic or cloned speech in 2.5 s windows |
@@ -188,6 +192,8 @@ Measured operating facts:
 8. **Live decisions are not instantaneous.** On the 2-vCPU ARM VM, fp32 inference takes about 0.63–0.70 s per window and verdict lag is about 0.68–0.74 s. The live scorer drops stale windows rather than letting lag grow.
 9. **Live mic can false-alarm on unfamiliar voices and microphones.** On the builder's AB17X headset, 12 of 55 real-voice windows scored at or above threshold: 21.8% of all windows and 26.7% of windows passed by the speech gate. Causes were not isolated; noise level and microphone response are plausible contributors. Details are in `results/live_mic_headset_ab17x_grid.json`.
 10. **One model, one seed, about 600 clips per slice.** There are no confidence intervals, and Opus results vary slightly with the ffmpeg/libopus build.
+11. **Self-clone demo is a seen generator.** The demo video's self-clone was made with Chatterbox Turbo from 10 seconds of the builder's own voice, with the watermark turned off. Chatterbox clones are in the training data, so this is not an unseen-cloner test. Each clip was scored on a single window.
+12. **Noisy rooms can flag a real voice.** In a noisy-room live-mic take, CloakBreak flagged the builder's real voice as CLONE. This is the same limit as #2 and #9.
 
 ## Repository Structure
 
