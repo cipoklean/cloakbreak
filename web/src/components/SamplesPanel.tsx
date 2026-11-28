@@ -44,7 +44,7 @@ export function SamplesPanel({
     <div data-testid="samples-panel">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-base font-medium text-cb-text">Try samples</h2>
+          <h3 className="text-base font-medium text-cb-text">CloakBreak test clips</h3>
           <p className="mt-1 text-sm text-cb-muted">
             Six test-split clips picked for the demo. Not a benchmark; see the results table in the README.
           </p>
@@ -61,7 +61,7 @@ export function SamplesPanel({
         </p>
       ) : null}
       {!samples && !loadError ? <p className="mt-4 text-sm text-cb-muted">Loading samples…</p> : null}
-      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="samples-grid">
         {samples?.map((sample) => {
           const result = sampleResults[sample.id];
           const label = sampleDisplayName(sample.id);
@@ -104,6 +104,11 @@ export function SamplesPanel({
                     </span>
                   ) : null}
                 </span>
+                <svg className="sample-wave" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
+                  {[18, 42, 70, 35, 86, 54, 26, 64, 40, 76, 30, 58].map((height, index) => (
+                    <rect key={index} x={index * 10 + 2} y={(100 - height) * 0.24} width="6" height={height * 0.24} rx="1" />
+                  ))}
+                </svg>
                 {result ? (
                   <span className="mt-auto flex flex-wrap gap-x-2 gap-y-1 pt-3 font-mono text-[11px] tabular-nums" data-testid={`sample-result-${sample.id}`}>
                     <span className={result.verdict === "spoof" ? "text-cb-clone" : "text-cb-real"} data-testid={`sample-verdict-${sample.id}`}>

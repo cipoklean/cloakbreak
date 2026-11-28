@@ -85,7 +85,11 @@ function DetectorPanel({
 
   return (
     <article className="rounded-lg border border-cb-border bg-cb-bg p-5 sm:p-6" data-testid={testId}>
-      <div className="flex min-h-[280px] flex-col">
+      <svg className="detector-texture" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 190 18 184 36 196 54 168 72 214 90 176 108 188 126 150 144 205 162 181 180 191 198 164 216 219 234 176 252 186 270 155 288 202 306 179 324 190 342 166 360 214 378 173 396 187 414 151 432 207 450 181 468 192 486 162 504 216 522 175 540 188 558 157 576 203 594 180 612 191 640 171" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.2" />
+        <path d="M0 232 640 232" stroke="currentColor" strokeDasharray="5 7" opacity="0.12" />
+      </svg>
+      <div className="flex min-h-[280px] flex-col detector-content">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <h3 className="max-w-[24rem] text-base font-medium text-cb-text">{title}</h3>
           {placeholder == null ? (
@@ -177,9 +181,9 @@ export function Faceoff({
   const playing = playKey != null && playingKey === playKey;
 
   return (
-    <section className="cb-card faceoff-enter p-4 sm:p-6" aria-busy={mode === "analyzing"} data-testid="faceoff-card">
+    <div className="cb-card fill faceoff-enter p-4 sm:p-6" aria-busy={mode === "analyzing"} data-testid="faceoff-card">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-medium text-cb-text">The face-off</h2>
+        <h3 className="text-lg font-medium text-cb-text">CloakBreak versus the legacy detector</h3>
         {canPlay && playKey && onPlay ? (
           <Button variant="secondary" className="px-3" data-testid="faceoff-play" aria-label={playing ? "Pause clip" : "Play clip"} onClick={onPlay}>
             {playing ? <PauseIcon /> : <PlayIcon />}
@@ -188,7 +192,7 @@ export function Faceoff({
         ) : null}
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2" data-testid="detector-cards">
+      <div className="detector-grid" data-testid="detector-cards">
         <DetectorPanel
           title="CloakBreak"
           score={cloakScore}
@@ -232,6 +236,6 @@ export function Faceoff({
           </p>
         ) : null}
       </div>
-    </section>
+    </div>
   );
 }

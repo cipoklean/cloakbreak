@@ -11,9 +11,9 @@ export function AttentionHeatmap({ focus, score, threshold, windowLabel }: Atten
   const bins = focus && focus.length ? focus.slice(0, 32) : null;
   const color = scoreColor(score, threshold);
   return (
-    <section className="cb-card p-4 sm:p-5" data-testid="attention-card">
+    <div className="cb-card p-4 sm:p-5" data-testid="attention-card">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-base font-medium text-cb-text">Model attention focus</h2>
+        <h3 className="text-base font-medium text-cb-text">CloakBreak attention focus</h3>
         {windowLabel ? <p className="font-mono text-xs tabular-nums text-cb-muted">{windowLabel}</p> : null}
       </div>
       <div className="mt-4 flex h-40 items-end gap-[3px] rounded-lg border border-cb-border bg-cb-bg p-3" data-testid="attention-heatmap" aria-label="Attention values for the selected window">
@@ -34,8 +34,13 @@ export function AttentionHeatmap({ focus, score, threshold, windowLabel }: Atten
             );
           })
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-center text-sm text-cb-muted">
-            Select a scored window to see its attention values.
+          <div className="attention-empty" role="img" aria-label="Empty attention waveform">
+            <svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              {[88, 30, 18, 24, 12, 38, 20, 16, 10, 26, 14, 18, 12, 22, 16, 30].map((height, index) => (
+                <rect key={index} x={index * 20 + 4} y={112 - height} width="10" height={height} rx="1" />
+              ))}
+            </svg>
+            <span>Select a scored window to see its attention values.</span>
           </div>
         )}
       </div>
@@ -43,6 +48,6 @@ export function AttentionHeatmap({ focus, score, threshold, windowLabel }: Atten
         Where the model attended within the 2.5 s window. It shows model focus only, not which part is fake.
         {score != null ? ` Selected window score ${formatScore(score)}.` : ""}
       </p>
-    </section>
+    </div>
   );
 }

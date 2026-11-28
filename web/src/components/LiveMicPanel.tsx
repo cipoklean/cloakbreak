@@ -381,7 +381,7 @@ export function LiveMicPanel({ condition, snapshot, setSnapshot, debugCapture, o
   return (
     <div data-testid="live-panel">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-base font-medium text-cb-text">Live mic</h2>
+        <h3 className="text-base font-medium text-cb-text">CloakBreak live mic</h3>
         <span className="rounded-lg border border-cb-border px-2 py-1 text-xs font-medium text-cb-muted">Experimental</span>
       </div>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-cb-muted">

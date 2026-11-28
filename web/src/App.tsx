@@ -376,123 +376,282 @@ export default function App() {
   const linkError = analysisError?.kind === "url" ? analysisError.message : null;
 
   return (
-    <div className="min-h-screen bg-cb-bg text-cb-text">
-      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6">
-        <header className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0">
-            <h1 className="text-2xl font-medium tracking-tight text-cb-text">CloakBreak</h1>
-            <p className="mt-1 text-sm text-cb-secondary">Spots cloned voices, even after Opus call compression.</p>
-            {headline ? <p className="mt-2 font-mono text-sm leading-relaxed tabular-nums text-cb-muted">{headline}</p> : null}
-          </div>
-          <div className="inline-flex w-fit max-w-full items-center rounded-lg border border-cb-border bg-cb-surface px-3 py-2 font-mono text-xs tabular-nums text-cb-muted" data-testid="backend-chip">
-            <span className="break-all">{backendChip}</span>
-          </div>
-        </header>
-
-        <main className="space-y-4">
-          <section className="cb-card p-3" data-testid="input-card" aria-label="Input controls">
-            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-              <Tabs activeTab={activeTab} onChange={setActiveTab} />
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center xl:justify-end">
-                <label htmlFor="condition-select" className="whitespace-nowrap text-sm font-medium text-cb-secondary">
-                  Simulate call channel
-                </label>
-                <select
-                  id="condition-select"
-                  value={condition}
-                  data-testid="condition-select"
-                  className="cb-input w-full px-3 py-2 text-sm sm:min-w-64"
-                  onChange={(event) => setCondition(event.target.value as Condition)}
-                >
-                  <option value="clean">Clean</option>
-                  <option value="opus_16k">Opus 16 kbps (WhatsApp-like)</option>
-                  <option value="phone_8k">Phone 8 kHz</option>
-                </select>
+    <>
+      <header className="nav">
+        <div className="wrap nav__bar">
+          <a className="skip-link" href="#analyze">Skip to content</a>
+          <a className="nav__logo" href="#top" aria-label="CloakBreak home">
+            <span className="mark" data-mark="stack" aria-hidden="true"><i /></span>CloakBreak
+          </a>
+          <nav className="nav__links" aria-label="Main">
+            <div className="nav__item">
+              <a className="nav__link" href="#analyze">
+                Product <svg className="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </a>
+              <div className="nav__menu">
+                <div className="wrap grid">
+                  <a className="menu-card span-4" href="#analyze">
+                    <div className="panel"><div className="menu-visual"><span /><span /><span /></div></div>
+                    <span className="t-card">Analyze audio</span>
+                    <span className="t-small muted">Samples, files, links and live mic</span>
+                  </a>
+                  <a className="menu-card span-4" href="#faceoff">
+                    <div className="panel"><div className="menu-visual"><span /><span style={{ width: "38%" }} /><span /></div></div>
+                    <span className="t-card">Compare detectors</span>
+                    <span className="t-small muted">CloakBreak beside the legacy baseline</span>
+                  </a>
+                  <a className="menu-card span-4" href="#evidence">
+                    <div className="panel"><div className="menu-visual menu-visual--bars" aria-hidden="true"><i style={{ height: "22%" }} /><i style={{ height: "48%" }} /><i style={{ height: "80%" }} /><i style={{ height: "36%" }} /><i style={{ height: "64%" }} /></div></div>
+                    <span className="t-card">Inspect evidence</span>
+                    <span className="t-small muted">Windows, waveform and attention</span>
+                  </a>
+                </div>
               </div>
             </div>
-          </section>
+            <div className="nav__item"><a className="nav__link" href="#evidence">Evidence</a></div>
+            <div className="nav__item"><a className="nav__link" href="#limits">Limits</a></div>
+          </nav>
+          <div className="nav__actions">
+            <a className="btn btn--primary" href="#analyze">Analyze clip</a>
+          </div>
+          <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
+          </button>
+        </div>
+      </header>
 
-          <Faceoff
-            mode={faceoffMode}
-            cloakVerdict={cloakVerdict}
-            cloakScore={detectorCloakScore}
-            legacyScore={detectorLegacyScore}
-            threshold={result?.threshold ?? health?.threshold ?? liveSnapshot.threshold ?? 0.5}
-            baselineLoaded={health?.baseline_loaded === true}
-            summaryLine={faceoffSummary}
-            freshness={freshness}
-            liveWarning={liveWarning}
-            jobProgress={inFlight ? jobProgress : null}
-            canPlay={!showingLive && Boolean(currentResult?.audioUrl)}
-            playKey={faceoffPlayKey}
-            playingKey={audioPlayer.playingKey}
-            onPlay={playFaceoff}
-            revealKey={faceoffRevealKey}
-          />
+      <main id="top">
+        <section className="hero hero--triptych" data-enter aria-labelledby="hero-h">
+          <div className="wrap">
+            <div className="hero-text grid hero__grid">
+              <div className="span-3 hero__copy">
+                <p className="hero-notice" data-testid="backend-chip">Backend {backendChip} · threshold {formatThreshold(result?.threshold ?? health?.threshold ?? liveSnapshot.threshold)}</p>
+                <h1 id="hero-h">Voice deepfake detection for calls</h1>
+                <p className="hero__lead">Spots cloned voices, even after Opus call compression.</p>
+                {headline ? <p className="hero-fact">{headline}</p> : null}
+              </div>
+              <div className="ly-collage span-6 start-4" role="img" aria-label="CloakBreak detector panels, a scored waveform, attention bins and sample clips">
+                <div className="ly-collage__set is-on">
+                  <div className="ly-piece cb-piece" style={{ left: "4%", top: "5%", width: "54%", height: "48%" }}>
+                    <small>CloakBreak · threshold 0.9526</small>
+                    <strong className="clone">CLONE</strong>
+                    <span className="score">1.000</span>
+                    <span className="cb-meter"><i style={{ width: "100%", background: "var(--color-cb-clone)" }} /></span>
+                  </div>
+                  <div className="ly-piece cb-piece" style={{ left: "62%", top: "8%", width: "34%", height: "38%" }}>
+                    <small>Window scores</small>
+                    <span className="cb-wave" aria-hidden="true">{[22, 58, 42, 78, 92, 50, 70, 34, 82, 62, 44, 88].map((h) => <i key={h} style={{ height: `${h}%` }} />)}</span>
+                    <span className="cb-minirow"><b>0.0 s</b><span>7.5 s</span></span>
+                  </div>
+                  <div className="ly-piece cb-piece" style={{ left: "8%", top: "56%", width: "38%", height: "38%" }}>
+                    <small>Attention · 2.5 s window</small>
+                    <span className="cb-bars" aria-hidden="true">{[90, 28, 12, 18, 10, 30, 16, 12, 8, 20].map((h) => <i key={h} style={{ height: `${h}%` }} />)}</span>
+                  </div>
+                  <div className="ly-piece cb-piece" style={{ left: "50%", top: "54%", width: "46%", height: "42%" }}>
+                    <small>Clip results</small>
+                    <span className="cb-minirow"><b>Kokoro clip 00483</b><span className="clone">Clone</span></span>
+                    <span className="cb-minirow"><b>LibriSpeech 8463</b><span className="real">Real</span></span>
+                    <span className="cb-minirow"><b>Opus 16 kbps</b><span>2.5 s windows</span></span>
+                  </div>
+                </div>
+                <div className="ly-collage__set" aria-hidden="true">
+                  <div className="ly-piece cb-piece" style={{ left: "4%", top: "5%", width: "58%", height: "42%" }}>
+                    <small>Scored waveform</small>
+                    <span className="cb-wave" aria-hidden="true">{[12, 34, 66, 44, 90, 76, 52, 84, 38, 70, 96, 48, 26, 60].map((h) => <i key={h} style={{ height: `${h}%` }} />)}</span>
+                    <span className="cb-minirow"><b>3 of 3 windows</b><span>max 1.000</span></span>
+                  </div>
+                  <div className="ly-piece cb-piece" style={{ left: "66%", top: "8%", width: "30%", height: "40%" }}>
+                    <small>Legacy detector</small>
+                    <strong className="real">REAL</strong>
+                    <span className="score">0.080</span>
+                    <span className="cb-meter"><i style={{ width: "8%", background: "var(--color-cb-real)" }} /></span>
+                  </div>
+                  <div className="ly-piece cb-piece" style={{ left: "4%", top: "52%", width: "40%", height: "42%" }}>
+                    <small>Input</small>
+                    <span className="cb-minirow"><b>Try samples</b><span>6 clips</span></span>
+                    <span className="cb-minirow"><b>Upload</b><span>60 s max</span></span>
+                    <span className="cb-minirow"><b>Live mic</b><span>16 kHz</span></span>
+                  </div>
+                  <div className="ly-piece cb-piece" style={{ left: "48%", top: "54%", width: "48%", height: "42%" }}>
+                    <small>Measured on Opus 16 kbps</small>
+                    <strong>5.67%</strong>
+                    <span>CloakBreak error</span>
+                    <span className="cb-minirow"><b>legacy detector</b><span>58.17%</span></span>
+                  </div>
+                </div>
+              </div>
+              <div className="span-3 start-10 hero__cta">
+                <a className="btn btn--primary" href="#analyze">Analyze clip<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8"/><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </section>
 
-          <section className="cb-card p-4 sm:p-5" aria-label="Input details">
-            <div role="tabpanel" id="panel-samples" aria-labelledby="tab-samples" hidden={activeTab !== "samples"}>
-              <SamplesPanel
-                inFlight={inFlight}
-                jobProgress={jobProgress}
-                analysisError={sampleError}
-                sampleResults={sampleResults}
-                currentSampleId={!showingLive ? currentResult?.sampleId : undefined}
-                onAnalyze={analyzeSample}
+        <section className="section g2 g2m" id="analyze" aria-labelledby="analyze-h">
+          <div className="wrap">
+            <div className="group">
+              <div className="section-head section-head--row">
+                <div>
+                  <p className="section-kicker">Console</p>
+                  <h2 id="analyze-h">Choose the audio. CloakBreak scores every speech window.</h2>
+                  <p>Audio files, links and the live mic all use the same detector and threshold.</p>
+                </div>
+              </div>
+              <div className="console-controls" data-testid="input-card" aria-label="Input controls">
+                <Tabs activeTab={activeTab} onChange={setActiveTab} />
+                <div className="condition-control">
+                  <label htmlFor="condition-select">Simulate call channel</label>
+                  <select
+                    id="condition-select"
+                    value={condition}
+                    data-testid="condition-select"
+                    className="cb-input px-3 py-2 text-sm"
+                    onChange={(event) => setCondition(event.target.value as Condition)}
+                  >
+                    <option value="clean">Clean</option>
+                    <option value="opus_16k">Opus 16 kbps (WhatsApp-like)</option>
+                    <option value="phone_8k">Phone 8 kHz</option>
+                  </select>
+                </div>
+              </div>
+              <div className="input-stage" aria-label="Input details">
+                <div role="tabpanel" id="panel-samples" aria-labelledby="tab-samples" hidden={activeTab !== "samples"}>
+                  <SamplesPanel
+                    inFlight={inFlight}
+                    jobProgress={jobProgress}
+                    analysisError={sampleError}
+                    sampleResults={sampleResults}
+                    currentSampleId={!showingLive ? currentResult?.sampleId : undefined}
+                    onAnalyze={analyzeSample}
+                  />
+                </div>
+                <div role="tabpanel" id="panel-upload" aria-labelledby="tab-upload" hidden={activeTab !== "upload"}>
+                  <UploadLinkPanel
+                    inFlight={inFlight}
+                    jobProgress={jobProgress}
+                    uploadError={uploadError}
+                    linkError={linkError}
+                    onAnalyzeUpload={analyzeUpload}
+                    onAnalyzeLink={analyzeLink}
+                  />
+                </div>
+                <div role="tabpanel" id="panel-live" aria-labelledby="tab-live" hidden={activeTab !== "live"}>
+                  <LiveMicPanel
+                    condition={condition}
+                    snapshot={liveSnapshot}
+                    setSnapshot={setLiveSnapshot}
+                    debugCapture={health?.debug_capture === true}
+                    onLiveStart={() => {
+                      setDisplayMode("live");
+                      setCurrentResult(null);
+                      setSelectedWindowKey(null);
+                      setAnalysisError(null);
+                    }}
+                    onLiveScored={(windowKey) => setSelectedWindowKey(windowKey)}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="group faceoff-wrap" id="faceoff">
+              <Faceoff
+                mode={faceoffMode}
+                cloakVerdict={cloakVerdict}
+                cloakScore={detectorCloakScore}
+                legacyScore={detectorLegacyScore}
+                threshold={result?.threshold ?? health?.threshold ?? liveSnapshot.threshold ?? 0.5}
+                baselineLoaded={health?.baseline_loaded === true}
+                summaryLine={faceoffSummary}
+                freshness={freshness}
+                liveWarning={liveWarning}
+                jobProgress={inFlight ? jobProgress : null}
+                canPlay={!showingLive && Boolean(currentResult?.audioUrl)}
+                playKey={faceoffPlayKey}
+                playingKey={audioPlayer.playingKey}
+                onPlay={playFaceoff}
+                revealKey={faceoffRevealKey}
               />
             </div>
-            <div role="tabpanel" id="panel-upload" aria-labelledby="tab-upload" hidden={activeTab !== "upload"}>
-              <UploadLinkPanel
-                inFlight={inFlight}
-                jobProgress={jobProgress}
-                uploadError={uploadError}
-                linkError={linkError}
-                onAnalyzeUpload={analyzeUpload}
-                onAnalyzeLink={analyzeLink}
-              />
+          </div>
+        </section>
+
+        <section className="section" id="evidence" aria-labelledby="evidence-h">
+          <div className="wrap">
+            <div className="section-head section-head--row">
+              <div>
+                <p className="section-kicker">Evidence</p>
+                <h2 id="evidence-h">CloakBreak keeps every scored window and attention value.</h2>
+                <p>Select a scored window to hear its audio and inspect where the model attended.</p>
+              </div>
             </div>
-            <div role="tabpanel" id="panel-live" aria-labelledby="tab-live" hidden={activeTab !== "live"}>
-              <LiveMicPanel
-                condition={condition}
-                snapshot={liveSnapshot}
-                setSnapshot={setLiveSnapshot}
-                debugCapture={health?.debug_capture === true}
-                onLiveStart={() => {
-                  setDisplayMode("live");
-                  setCurrentResult(null);
-                  setSelectedWindowKey(null);
-                  setAnalysisError(null);
-                }}
-                onLiveScored={(windowKey) => setSelectedWindowKey(windowKey)}
-              />
+            <div className="evidence-grid">
+              <div className="timeline-cell">
+                <Timeline
+                  items={timelineItems}
+                  threshold={threshold}
+                  selectedKey={selectedWindowKey}
+                  onSelect={onSelectTimelineWindow}
+                  canPlayAudio={!showingLive && Boolean(currentResult?.audioUrl)}
+                  audioUrl={!showingLive ? currentResult?.audioUrl ?? null : null}
+                  metaText={timelineMeta}
+                  emptyText={showingLive ? "Start mic to fill the live window timeline." : "Nothing analyzed yet. Scored windows will appear here."}
+                />
+              </div>
+              <div className="attention-cell">
+                <AttentionHeatmap focus={attentionFocus} score={attentionScore} threshold={threshold} windowLabel={attentionLabel} />
+              </div>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <Timeline
-            items={timelineItems}
-            threshold={threshold}
-            selectedKey={selectedWindowKey}
-            onSelect={onSelectTimelineWindow}
-            canPlayAudio={!showingLive && Boolean(currentResult?.audioUrl)}
-            audioUrl={!showingLive ? currentResult?.audioUrl ?? null : null}
-            metaText={timelineMeta}
-            emptyText={showingLive ? "Start mic to fill the live window timeline." : "Nothing analyzed yet. Scored windows will appear here."}
-          />
+        <section className="section ground-inverse" id="limits" aria-labelledby="limits-h" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}'>
+          <div className="wrap">
+            <div className="section-head">
+              <p className="section-kicker">Limits</p>
+              <h2 id="limits-h">The measured limits stay beside the result.</h2>
+              <p>Noise, short clips, unfamiliar microphones and unseen cloners are stated before the verdict is trusted.</p>
+            </div>
+            <div className="limits-shell">
+              <HonestLimits facts={facts} />
+            </div>
+          </div>
+        </section>
+      </main>
 
-          <AttentionHeatmap focus={attentionFocus} score={attentionScore} threshold={threshold} windowLabel={attentionLabel} />
-
-          <HonestLimits facts={facts} />
-        </main>
-
-        <footer className="mt-5 space-y-1 font-mono text-xs tabular-nums text-cb-muted" data-testid="footer">
-          <p>
-            Backend {health?.backend ?? (backendReachable === false ? "unreachable" : "connecting")} · threshold {formatThreshold(result?.threshold ?? health?.threshold ?? liveSnapshot.threshold)} · source {health?.threshold_source ?? "unknown"}
-          </p>
-          {micSettingsLine ? <p className="break-words" data-testid="mic-settings-line">{micSettingsLine}</p> : null}
-          {inputFooterLine ? <p data-testid="mic-input-footer">{inputFooterLine}</p> : null}
-        </footer>
-        <audio ref={audioPlayer.audioRef} className="hidden" aria-hidden="true" />
-      </div>
-    </div>
+      <footer className="footer closing footer--statement" aria-labelledby="close-h" data-testid="footer">
+        <div className="wrap">
+          <div className="closing__cta close--type">
+            <div className="section-head">
+              <h2 id="close-h">Check the next suspicious call.</h2>
+              <p className="t-small muted">Analysis covers at most the first 60 seconds.</p>
+            </div>
+            <a className="btn btn--primary btn--xl btn--wide" href="#analyze">Analyze clip<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8"/><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          </div>
+          <div className="closing__links">
+            <div className="grid">
+              <div className="span-4 stack-5">
+                <a className="nav__logo" href="#top"><span className="mark" data-mark="stack" aria-hidden="true"><i /></span>CloakBreak</a>
+                <p className="footer__lede">Voice deepfake detection for call audio.</p>
+                <div className="footer-status">
+                  <p>
+                    Backend {health?.backend ?? (backendReachable === false ? "unreachable" : "connecting")} · threshold {formatThreshold(result?.threshold ?? health?.threshold ?? liveSnapshot.threshold)} · source {health?.threshold_source ?? "unknown"}
+                  </p>
+                  {micSettingsLine ? <p data-testid="mic-settings-line">{micSettingsLine}</p> : null}
+                  {inputFooterLine ? <p data-testid="mic-input-footer">{inputFooterLine}</p> : null}
+                </div>
+              </div>
+              <div className="span-2 start-7 footer__col"><h3>Product</h3><ul><li><a href="#analyze">Analyze</a></li><li><a href="#faceoff">Face-off</a></li><li><a href="#evidence">Evidence</a></li></ul></div>
+              <div className="span-2 footer__col"><h3>Method</h3><ul><li><a href="#limits">Limits</a></li><li><a href="#evidence">Window scores</a></li><li><a href="#evidence">Attention</a></li></ul></div>
+              <div className="span-2 footer__col"><h3>Inputs</h3><ul><li><a href="#analyze">Test clips</a></li><li><a href="#analyze">Upload</a></li><li><a href="#analyze">Live mic</a></li></ul></div>
+            </div>
+            <div className="footer__legal">
+              <span>© 2025 CloakBreak</span>
+              <span>Local demo. No audio leaves the configured backend.</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <audio ref={audioPlayer.audioRef} className="hidden" aria-hidden="true" />
+    </>
   );
 }

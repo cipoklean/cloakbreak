@@ -84,15 +84,15 @@ export function UploadLinkPanel({ inFlight, jobProgress, uploadError, linkError,
   return (
     <div data-testid="upload-panel">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-base font-medium text-cb-text">Upload or paste a link</h2>
+        <h3 className="text-base font-medium text-cb-text">CloakBreak upload and link input</h3>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-cb-muted">
         Experimental. Trained on speech from a few voice cloners. Noise lowers measured accuracy; music and unseen cloners beyond Kokoro are untested.
       </p>
       <p className="mt-1 text-sm text-cb-muted">Analysis covers at most the first 60 seconds.</p>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="rounded-lg border border-cb-border bg-cb-bg p-4">
+      <div className="upload-grid">
+        <div className="rounded-lg border border-cb-border bg-cb-bg p-4">
           <label
             htmlFor="upload-file-input"
             className={`flex min-h-44 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-4 py-6 text-center transition-[border-color,background-color] duration-150 ${
@@ -147,9 +147,9 @@ export function UploadLinkPanel({ inFlight, jobProgress, uploadError, linkError,
           >
             {inFlight && jobProgress?.kind === "upload" ? "Analyzing…" : "Analyze clip"}
           </Button>
-        </section>
+        </div>
 
-        <section className="rounded-lg border border-cb-border bg-cb-bg p-4">
+        <div className="rounded-lg border border-cb-border bg-cb-bg p-4">
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="link-input" className="block text-sm font-medium text-cb-text">
               Paste a video or audio link
@@ -183,7 +183,7 @@ export function UploadLinkPanel({ inFlight, jobProgress, uploadError, linkError,
           >
             {inFlight && jobProgress?.kind === "url" ? "Analyzing…" : "Analyze link"}
           </Button>
-        </section>
+        </div>
       </div>
     </div>
   );

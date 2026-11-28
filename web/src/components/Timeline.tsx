@@ -85,7 +85,7 @@ function timeLabel(value: number): string {
   return `${value.toFixed(1)} s`;
 }
 
-export function Timeline({ items, threshold, selectedKey, onSelect, canPlayAudio, audioUrl, emptyText, metaText }: TimelineProps) {
+export function Timeline({ items, threshold, selectedKey, onSelect, canPlayAudio, audioUrl, metaText }: TimelineProps) {
   const [containerRef, width] = useElementWidth<HTMLDivElement>();
   const height = 150;
   const padL = 40;
@@ -110,10 +110,10 @@ export function Timeline({ items, threshold, selectedKey, onSelect, canPlayAudio
   };
 
   return (
-    <section className="cb-card p-4 sm:p-5" data-testid="window-timeline-card">
+    <div className="cb-card p-4 sm:p-5" data-testid="window-timeline-card">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h2 className="text-base font-medium text-cb-text">Window timeline</h2>
+          <h3 className="text-base font-medium text-cb-text">CloakBreak window timeline</h3>
           <p className="mt-1 text-sm text-cb-muted">
             CloakBreak score colors each 2.5 s speech window. Silent windows are hollow.
           </p>
@@ -132,8 +132,11 @@ export function Timeline({ items, threshold, selectedKey, onSelect, canPlayAudio
 
       <div ref={containerRef} className="mt-4 w-full overflow-x-auto overflow-y-hidden" data-testid="window-timeline">
         {items.length === 0 ? (
-          <div className="flex min-h-28 items-center justify-center rounded-lg border border-dashed border-cb-border bg-cb-bg px-4 text-center text-sm text-cb-muted">
-            {emptyText ?? "Nothing analyzed yet. Scored windows will appear here."}
+          <div className="timeline-empty rounded-lg border border-dashed border-cb-border bg-cb-bg px-4 text-center text-sm text-cb-muted">
+            <svg viewBox="0 0 640 112" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M0 56 24 52 48 61 72 42 96 70 120 48 144 58 168 32 192 76 216 50 240 56 264 38 288 82 312 48 336 54 360 40 384 74 408 50 432 57 456 35 480 78 504 52 528 58 552 43 576 70 600 51 640 56" fill="none" stroke="currentColor" strokeWidth="2" opacity=".28" />
+              <path d="M0 28h640M0 84h640" stroke="currentColor" strokeDasharray="4 8" opacity=".12" />
+            </svg>
           </div>
         ) : (
           <svg width={contentWidth} height={height} viewBox={`0 0 ${contentWidth} ${height}`} role="group" aria-label="Per-window CloakBreak scores">
@@ -314,6 +317,6 @@ export function Timeline({ items, threshold, selectedKey, onSelect, canPlayAudio
           </div>
         </details>
       ) : null}
-    </section>
+    </div>
   );
 }

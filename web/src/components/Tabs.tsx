@@ -41,7 +41,7 @@ export function Tabs({ activeTab, onChange }: TabsProps) {
     <div
       role="tablist"
       aria-label="Input source"
-      className="grid w-full grid-cols-1 gap-1 rounded-lg border border-cb-border bg-cb-bg p-1 sm:flex sm:w-auto sm:flex-wrap"
+      className="tabs input-tabs"
       onKeyDown={onKeyDown}
     >
       {TAB_DEFS.map((tab) => {

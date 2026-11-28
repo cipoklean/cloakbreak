@@ -22,3 +22,7 @@ results/live_capture/
 .DS_Store
 web/node_modules/
 web/dist/
+
+# local taste-skill verification artifacts
+.taste-skill/
+shots/
