@@ -85,11 +85,7 @@ function DetectorPanel({
 
   return (
     <article className="rounded-lg border border-cb-border bg-cb-bg p-5 sm:p-6" data-testid={testId}>
-      <svg className="detector-texture" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0 190 18 184 36 196 54 168 72 214 90 176 108 188 126 150 144 205 162 181 180 191 198 164 216 219 234 176 252 186 270 155 288 202 306 179 324 190 342 166 360 214 378 173 396 187 414 151 432 207 450 181 468 192 486 162 504 216 522 175 540 188 558 157 576 203 594 180 612 191 640 171" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.2" />
-        <path d="M0 232 640 232" stroke="currentColor" strokeDasharray="5 7" opacity="0.12" />
-      </svg>
-      <div className="flex min-h-[280px] flex-col detector-content">
+      <div className="flex min-h-[218px] flex-col detector-content">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <h3 className="max-w-[24rem] text-base font-medium text-cb-text">{title}</h3>
           {placeholder == null ? (
@@ -103,10 +99,10 @@ function DetectorPanel({
           </div>
         ) : (
           <>
-            <div className={`mt-7 text-[clamp(3.5rem,7vw,5.75rem)] font-medium leading-none tracking-tight ${verdictClass}`} data-testid={`${testId}-verdict`}>
+            <div className={`mt-7 text-[clamp(3rem,5vw,4.6rem)] font-medium leading-none tracking-tight ${verdictClass}`} data-testid={`${testId}-verdict`}>
               {verdictText}
             </div>
-            <div className="mt-4 font-mono text-5xl font-medium leading-none tabular-nums text-cb-text" data-testid={`${testId}-score`}>
+            <div className="mt-4 font-mono text-4xl font-medium leading-none tabular-nums text-cb-text" data-testid={`${testId}-score`}>
               {unavailable ? "N/A" : formatScore(animatedScore)}
             </div>
             <p className="mt-2 text-sm text-cb-muted">{caption}</p>

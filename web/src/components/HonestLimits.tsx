@@ -156,15 +156,11 @@ export function HonestLimits({ facts }: HonestLimitsProps) {
     <div className="cb-card p-4 sm:p-5" data-testid="honest-limits-area">
       {chips.length ? (
         <div className="limits-grid" aria-label="Honest limits">
-          {chips.map((chip, index) => (
+          {chips.map((chip) => (
             <div key={chip} className="limit-card">
               <span className="text-sm text-cb-secondary" data-testid="honest-chip">
                 {chip}
               </span>
-              <svg className="limit-visual" viewBox="0 0 240 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path d="M0 64 C40 58 64 34 96 40 S156 70 240 18" fill="none" stroke="currentColor" strokeWidth="3" opacity=".5" />
-                <rect x="0" y="68" width={[40, 120, 82, 68][index % 4]} height="5" rx="2" fill="currentColor" />
-              </svg>
             </div>
           ))}
         </div>

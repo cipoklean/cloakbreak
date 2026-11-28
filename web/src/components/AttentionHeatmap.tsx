@@ -35,11 +35,6 @@ export function AttentionHeatmap({ focus, score, threshold, windowLabel }: Atten
           })
         ) : (
           <div className="attention-empty" role="img" aria-label="Empty attention waveform">
-            <svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              {[88, 30, 18, 24, 12, 38, 20, 16, 10, 26, 14, 18, 12, 22, 16, 30].map((height, index) => (
-                <rect key={index} x={index * 20 + 4} y={112 - height} width="10" height={height} rx="1" />
-              ))}
-            </svg>
             <span>Select a scored window to see its attention values.</span>
           </div>
         )}

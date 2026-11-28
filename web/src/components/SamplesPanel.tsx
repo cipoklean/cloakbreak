@@ -104,11 +104,6 @@ export function SamplesPanel({
                     </span>
                   ) : null}
                 </span>
-                <svg className="sample-wave" viewBox="0 0 120 28" aria-hidden="true" focusable="false">
-                  {[18, 42, 70, 35, 86, 54, 26, 64, 40, 76, 30, 58].map((height, index) => (
-                    <rect key={index} x={index * 10 + 2} y={(100 - height) * 0.24} width="6" height={height * 0.24} rx="1" />
-                  ))}
-                </svg>
                 {result ? (
                   <span className="mt-auto flex flex-wrap gap-x-2 gap-y-1 pt-3 font-mono text-[11px] tabular-nums" data-testid={`sample-result-${sample.id}`}>
                     <span className={result.verdict === "spoof" ? "text-cb-clone" : "text-cb-real"} data-testid={`sample-verdict-${sample.id}`}>

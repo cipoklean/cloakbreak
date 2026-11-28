@@ -424,43 +424,15 @@ export default function App() {
       </header>
 
       <main id="top">
-        <section className="hero hero--triptych" data-enter aria-labelledby="hero-h">
-          <div className="wrap">
-            <div className="hero-text grid hero__grid">
-              <div className="span-3 hero__copy">
-                <p className="hero-notice" data-testid="backend-chip">Backend {backendChip} · threshold {formatThreshold(result?.threshold ?? health?.threshold ?? liveSnapshot.threshold)}</p>
-                <h1 id="hero-h">Voice deepfake detection for calls</h1>
-                <p className="hero__lead">Spots cloned voices, even after Opus call compression.</p>
-                {headline ? <p className="hero-fact">{headline}</p> : null}
-              </div>
-              <div className="ly-collage span-6 start-4" role="img" aria-label="CloakBreak detector input, scored waveform, attention bins and clip analysis interface">
-                <div className="ly-collage__set is-on">
-                  <div className="ly-piece cb-piece cb-piece--large">
-                    <small>CloakBreak detector</small>
-                    <strong>CALL AUDIO</strong>
-                    <span>Opus, phone and clean input</span>
-                    <span className="cb-meter" aria-hidden="true"><i style={{ width: "72%", background: "var(--color-cb-clone)" }} /></span>
-                  </div>
-                  <div className="ly-piece cb-piece">
-                    <small>Window timeline</small>
-                    <span className="cb-wave" aria-hidden="true">{[22, 58, 42, 78, 92, 50, 70, 34, 82, 62, 44, 88].map((h) => <i key={h} style={{ height: `${h}%` }} />)}</span>
-                    <span className="cb-minirow"><b>speech windows</b><span>scored</span></span>
-                  </div>
-                  <div className="ly-piece cb-piece">
-                    <small>Attention view</small>
-                    <span className="cb-bars" aria-hidden="true">{[90, 28, 12, 18, 10, 30, 16, 12, 8, 20].map((h) => <i key={h} style={{ height: `${h}%` }} />)}</span>
-                  </div>
-                  <div className="ly-piece cb-piece">
-                    <small>Inputs</small>
-                    <span className="cb-minirow"><b>Try samples</b><span>test clips</span></span>
-                    <span className="cb-minirow"><b>Upload or link</b><span>first minute</span></span>
-                    <span className="cb-minirow"><b>Live mic</b><span>experimental</span></span>
-                  </div>
-                </div>
-              </div>
-              <div className="span-3 start-10 hero__cta">
-                <a className="btn btn--primary" href="#analyze" onClick={(event) => { event.preventDefault(); focusInputArea(); }}>Analyze clip<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8"/><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              </div>
+        <section className="hero" aria-labelledby="hero-h">
+          <div className="wrap hero__row">
+            <div className="hero__copy">
+              <p className="hero-notice" data-testid="backend-chip">Backend {backendChip} · threshold {formatThreshold(result?.threshold ?? health?.threshold ?? liveSnapshot.threshold)}</p>
+              <h1 id="hero-h">Voice deepfake detection for calls</h1>
+            </div>
+            <div className="hero__facts">
+              <p className="hero__lead">Spots cloned voices, even after Opus call compression.</p>
+              {headline ? <p className="hero-fact">{headline}</p> : null}
             </div>
           </div>
         </section>
@@ -492,6 +464,29 @@ export default function App() {
                   </select>
                 </div>
               </div>
+
+            </div>
+
+            <div className="group faceoff-wrap" id="faceoff">
+              <Faceoff
+                mode={faceoffMode}
+                cloakVerdict={cloakVerdict}
+                cloakScore={detectorCloakScore}
+                legacyScore={detectorLegacyScore}
+                threshold={result?.threshold ?? health?.threshold ?? liveSnapshot.threshold ?? 0.5}
+                baselineLoaded={health?.baseline_loaded === true}
+                summaryLine={faceoffSummary}
+                freshness={freshness}
+                liveWarning={liveWarning}
+                jobProgress={inFlight ? jobProgress : null}
+                canPlay={!showingLive && Boolean(currentResult?.audioUrl)}
+                playKey={faceoffPlayKey}
+                playingKey={audioPlayer.playingKey}
+                onPlay={playFaceoff}
+                revealKey={faceoffRevealKey}
+              />
+            </div>
+
               <div className="input-stage" id="input-area" tabIndex={-1} aria-label="Input details">
                 <div role="tabpanel" id="panel-samples" aria-labelledby="tab-samples" hidden={activeTab !== "samples"}>
                   <SamplesPanel
@@ -529,27 +524,6 @@ export default function App() {
                   />
                 </div>
               </div>
-            </div>
-
-            <div className="group faceoff-wrap" id="faceoff">
-              <Faceoff
-                mode={faceoffMode}
-                cloakVerdict={cloakVerdict}
-                cloakScore={detectorCloakScore}
-                legacyScore={detectorLegacyScore}
-                threshold={result?.threshold ?? health?.threshold ?? liveSnapshot.threshold ?? 0.5}
-                baselineLoaded={health?.baseline_loaded === true}
-                summaryLine={faceoffSummary}
-                freshness={freshness}
-                liveWarning={liveWarning}
-                jobProgress={inFlight ? jobProgress : null}
-                canPlay={!showingLive && Boolean(currentResult?.audioUrl)}
-                playKey={faceoffPlayKey}
-                playingKey={audioPlayer.playingKey}
-                onPlay={playFaceoff}
-                revealKey={faceoffRevealKey}
-              />
-            </div>
           </div>
         </section>
 

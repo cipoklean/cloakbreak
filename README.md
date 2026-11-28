@@ -317,6 +317,10 @@ SMOKE=1 bash scripts/session2_vast.sh   # capped end-to-end check
 bash scripts/session2_vast.sh           # full run; rerun the same command to resume
 ```
 
+## Credits
+
+UI styling informed by taste-skill (github.com/Leonxlnx/taste-skill, MIT).
+
 ## Disclaimer / Attribution
 
 CloakBreak is a research demo, not a forensic tool. Data and models used:
