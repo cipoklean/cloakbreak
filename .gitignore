@@ -26,3 +26,6 @@ web/dist/
 # local taste-skill verification artifacts
 .taste-skill/
 shots/
+# accidental local uv metadata and regenerable score caches
+uv.lock
+results/calibration_cache/

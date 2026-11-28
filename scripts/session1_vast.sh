@@ -194,6 +194,6 @@ fi
 
 echo "================================================================="
 echo "[session1] ALL STEPS COMPLETE at $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
-echo "[session1] Next: record Instance ID, throughput, active hours & cost in SUBMISSION_LOG.md,"
+echo "[session1] Next: record the instance ID, throughput, active hours, and cost in the submission ledger,"
 echo "[session1]       then DESTROY this Vast instance immediately."
 echo "================================================================="
