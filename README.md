@@ -14,7 +14,7 @@
 
 ## Demo video
 
-Demo video: link coming with the #BuiltOnVast post. The narration is a text-to-speech voice. Analysis waits are trimmed, except the Opus 16 kbps scene, which is one unbroken take.
+Demo video: [watch on YouTube](https://youtu.be/M4hjk5di0oM). The narration is a text-to-speech voice. Analysis waits are trimmed, except the Opus 16 kbps scene, which is one unbroken take.
 
 | At a glance | Answer |
 | :--- | :--- |
