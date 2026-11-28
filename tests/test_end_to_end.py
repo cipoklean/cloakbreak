@@ -486,7 +486,7 @@ def test_frontend_demo_page_static() -> None:
         "Only one unseen cloner tested (Kokoro)",
         "Live mic: false alarms on unfamiliar mics",
         "Six test-split clips picked for the demo. Not a benchmark; see the results table in the README.",
-        "Experimental. Trained on speech from a few voice cloners. Noise lowers measured accuracy; music and unseen cloners beyond Kokoro are untested.",
+        "Experimental. Trained on Chatterbox clones; Kokoro was held out for testing. Noise lowers measured accuracy; music and unseen cloners beyond Kokoro are untested.",
     ):
         assert copy in src
     assert "WhatsApp-style compression" not in src

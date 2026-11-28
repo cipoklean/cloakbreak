@@ -4,9 +4,9 @@ type ButtonVariant = "primary" | "secondary";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "border border-cb-text bg-cb-text text-cb-bg hover:bg-cb-secondary disabled:border-cb-muted disabled:bg-cb-muted disabled:text-cb-bg",
+    "border border-[#ff488b] bg-[#ff488b] text-[#0d060b] shadow-[0_10px_30px_rgba(255,72,139,0.18)] hover:bg-[#ff6ba0] disabled:border-cb-muted disabled:bg-cb-muted disabled:text-cb-bg",
   secondary:
-    "border border-cb-border bg-transparent text-cb-text hover:border-cb-muted hover:bg-cb-bg disabled:text-cb-muted",
+    "border border-cb-border bg-cb-surface text-cb-text hover:border-cb-muted hover:bg-cb-bg disabled:text-cb-muted",
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

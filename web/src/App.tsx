@@ -60,6 +60,14 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
 }
 
+
+function focusInputArea() {
+  const section = document.getElementById("analyze");
+  const inputArea = document.getElementById("input-area");
+  section?.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.setTimeout(() => inputArea?.focus({ preventScroll: true }), 450);
+}
+
 function settingText(settings: Record<string, unknown> | null, key: string): string {
   if (!settings || settings[key] == null) return "n/a";
   return String(settings[key]);
@@ -70,6 +78,7 @@ export default function App() {
   const [facts, setFacts] = useState<FactsResponse | null>(null);
   const [backendReachable, setBackendReachable] = useState<boolean | null>(null);
   const [activeTab, setActiveTab] = useState<TabId>("samples");
+  const [navOpen, setNavOpen] = useState(false);
   const [condition, setCondition] = useState<Condition>("clean");
   const [currentResult, setCurrentResult] = useState<ResultContext | null>(null);
   const [displayMode, setDisplayMode] = useState<"analysis" | "live">("analysis");
@@ -377,44 +386,38 @@ export default function App() {
 
   return (
     <>
-      <header className="nav">
+      <header className="nav" data-open={navOpen ? "true" : "false"}>
         <div className="wrap nav__bar">
           <a className="skip-link" href="#analyze">Skip to content</a>
-          <a className="nav__logo" href="#top" aria-label="CloakBreak home">
+          <a className="nav__logo" href="#top" aria-label="CloakBreak home" onClick={() => setNavOpen(false)}>
             <span className="mark" data-mark="stack" aria-hidden="true"><i /></span>CloakBreak
           </a>
-          <nav className="nav__links" aria-label="Main">
-            <div className="nav__item">
-              <a className="nav__link" href="#analyze">
-                Product <svg className="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              </a>
-              <div className="nav__menu">
-                <div className="wrap grid">
-                  <a className="menu-card span-4" href="#analyze">
-                    <div className="panel"><div className="menu-visual"><span /><span /><span /></div></div>
-                    <span className="t-card">Analyze audio</span>
-                    <span className="t-small muted">Samples, files, links and live mic</span>
-                  </a>
-                  <a className="menu-card span-4" href="#faceoff">
-                    <div className="panel"><div className="menu-visual"><span /><span style={{ width: "38%" }} /><span /></div></div>
-                    <span className="t-card">Compare detectors</span>
-                    <span className="t-small muted">CloakBreak beside the legacy baseline</span>
-                  </a>
-                  <a className="menu-card span-4" href="#evidence">
-                    <div className="panel"><div className="menu-visual menu-visual--bars" aria-hidden="true"><i style={{ height: "22%" }} /><i style={{ height: "48%" }} /><i style={{ height: "80%" }} /><i style={{ height: "36%" }} /><i style={{ height: "64%" }} /></div></div>
-                    <span className="t-card">Inspect evidence</span>
-                    <span className="t-small muted">Windows, waveform and attention</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div className="nav__item"><a className="nav__link" href="#evidence">Evidence</a></div>
-            <div className="nav__item"><a className="nav__link" href="#limits">Limits</a></div>
+          <nav className="nav__links" id="main-nav-links" aria-label="Main">
+            <a className="nav__link" href="#analyze" onClick={() => setNavOpen(false)}>Product</a>
+            <a className="nav__link" href="#evidence" onClick={() => setNavOpen(false)}>Evidence</a>
+            <a className="nav__link" href="#limits" onClick={() => setNavOpen(false)}>Limits</a>
           </nav>
           <div className="nav__actions">
-            <a className="btn btn--primary" href="#analyze">Analyze clip</a>
+            <a
+              className="btn btn--primary"
+              href="#analyze"
+              onClick={(event) => {
+                event.preventDefault();
+                setNavOpen(false);
+                focusInputArea();
+              }}
+            >
+              Analyze clip
+            </a>
           </div>
-          <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+          <button
+            className="nav__toggle"
+            type="button"
+            aria-expanded={navOpen}
+            aria-label="Menu"
+            aria-controls="main-nav-links"
+            onClick={() => setNavOpen((open) => !open)}
+          >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
           </button>
         </div>
@@ -430,64 +433,39 @@ export default function App() {
                 <p className="hero__lead">Spots cloned voices, even after Opus call compression.</p>
                 {headline ? <p className="hero-fact">{headline}</p> : null}
               </div>
-              <div className="ly-collage span-6 start-4" role="img" aria-label="CloakBreak detector panels, a scored waveform, attention bins and sample clips">
+              <div className="ly-collage span-6 start-4" role="img" aria-label="CloakBreak detector input, scored waveform, attention bins and clip analysis interface">
                 <div className="ly-collage__set is-on">
-                  <div className="ly-piece cb-piece" style={{ left: "4%", top: "5%", width: "54%", height: "48%" }}>
-                    <small>CloakBreak · threshold 0.9526</small>
-                    <strong className="clone">CLONE</strong>
-                    <span className="score">1.000</span>
-                    <span className="cb-meter"><i style={{ width: "100%", background: "var(--color-cb-clone)" }} /></span>
+                  <div className="ly-piece cb-piece cb-piece--large">
+                    <small>CloakBreak detector</small>
+                    <strong>CALL AUDIO</strong>
+                    <span>Opus, phone and clean input</span>
+                    <span className="cb-meter" aria-hidden="true"><i style={{ width: "72%", background: "var(--color-cb-clone)" }} /></span>
                   </div>
-                  <div className="ly-piece cb-piece" style={{ left: "62%", top: "8%", width: "34%", height: "38%" }}>
-                    <small>Window scores</small>
+                  <div className="ly-piece cb-piece">
+                    <small>Window timeline</small>
                     <span className="cb-wave" aria-hidden="true">{[22, 58, 42, 78, 92, 50, 70, 34, 82, 62, 44, 88].map((h) => <i key={h} style={{ height: `${h}%` }} />)}</span>
-                    <span className="cb-minirow"><b>0.0 s</b><span>7.5 s</span></span>
+                    <span className="cb-minirow"><b>speech windows</b><span>scored</span></span>
                   </div>
-                  <div className="ly-piece cb-piece" style={{ left: "8%", top: "56%", width: "38%", height: "38%" }}>
-                    <small>Attention · 2.5 s window</small>
+                  <div className="ly-piece cb-piece">
+                    <small>Attention view</small>
                     <span className="cb-bars" aria-hidden="true">{[90, 28, 12, 18, 10, 30, 16, 12, 8, 20].map((h) => <i key={h} style={{ height: `${h}%` }} />)}</span>
                   </div>
-                  <div className="ly-piece cb-piece" style={{ left: "50%", top: "54%", width: "46%", height: "42%" }}>
-                    <small>Clip results</small>
-                    <span className="cb-minirow"><b>Kokoro clip 00483</b><span className="clone">Clone</span></span>
-                    <span className="cb-minirow"><b>LibriSpeech 8463</b><span className="real">Real</span></span>
-                    <span className="cb-minirow"><b>Opus 16 kbps</b><span>2.5 s windows</span></span>
-                  </div>
-                </div>
-                <div className="ly-collage__set" aria-hidden="true">
-                  <div className="ly-piece cb-piece" style={{ left: "4%", top: "5%", width: "58%", height: "42%" }}>
-                    <small>Scored waveform</small>
-                    <span className="cb-wave" aria-hidden="true">{[12, 34, 66, 44, 90, 76, 52, 84, 38, 70, 96, 48, 26, 60].map((h) => <i key={h} style={{ height: `${h}%` }} />)}</span>
-                    <span className="cb-minirow"><b>3 of 3 windows</b><span>max 1.000</span></span>
-                  </div>
-                  <div className="ly-piece cb-piece" style={{ left: "66%", top: "8%", width: "30%", height: "40%" }}>
-                    <small>Legacy detector</small>
-                    <strong className="real">REAL</strong>
-                    <span className="score">0.080</span>
-                    <span className="cb-meter"><i style={{ width: "8%", background: "var(--color-cb-real)" }} /></span>
-                  </div>
-                  <div className="ly-piece cb-piece" style={{ left: "4%", top: "52%", width: "40%", height: "42%" }}>
-                    <small>Input</small>
-                    <span className="cb-minirow"><b>Try samples</b><span>6 clips</span></span>
-                    <span className="cb-minirow"><b>Upload</b><span>60 s max</span></span>
-                    <span className="cb-minirow"><b>Live mic</b><span>16 kHz</span></span>
-                  </div>
-                  <div className="ly-piece cb-piece" style={{ left: "48%", top: "54%", width: "48%", height: "42%" }}>
-                    <small>Measured on Opus 16 kbps</small>
-                    <strong>5.67%</strong>
-                    <span>CloakBreak error</span>
-                    <span className="cb-minirow"><b>legacy detector</b><span>58.17%</span></span>
+                  <div className="ly-piece cb-piece">
+                    <small>Inputs</small>
+                    <span className="cb-minirow"><b>Try samples</b><span>test clips</span></span>
+                    <span className="cb-minirow"><b>Upload or link</b><span>first minute</span></span>
+                    <span className="cb-minirow"><b>Live mic</b><span>experimental</span></span>
                   </div>
                 </div>
               </div>
               <div className="span-3 start-10 hero__cta">
-                <a className="btn btn--primary" href="#analyze">Analyze clip<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8"/><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+                <a className="btn btn--primary" href="#analyze" onClick={(event) => { event.preventDefault(); focusInputArea(); }}>Analyze clip<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8"/><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="section g2 g2m" id="analyze" aria-labelledby="analyze-h">
+        <section className="section" id="analyze" aria-labelledby="analyze-h">
           <div className="wrap">
             <div className="group">
               <div className="section-head section-head--row">
@@ -514,7 +492,7 @@ export default function App() {
                   </select>
                 </div>
               </div>
-              <div className="input-stage" aria-label="Input details">
+              <div className="input-stage" id="input-area" tabIndex={-1} aria-label="Input details">
                 <div role="tabpanel" id="panel-samples" aria-labelledby="tab-samples" hidden={activeTab !== "samples"}>
                   <SamplesPanel
                     inFlight={inFlight}
@@ -604,7 +582,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section ground-inverse" id="limits" aria-labelledby="limits-h" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}'>
+        <section className="section ground-inverse" id="limits" aria-labelledby="limits-h">
           <div className="wrap">
             <div className="section-head">
               <p className="section-kicker">Limits</p>

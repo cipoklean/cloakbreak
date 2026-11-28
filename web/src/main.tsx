@@ -10,7 +10,3 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );
-
-const systemScriptUrl = "/assets/system.js";
-const layoutScriptUrl = "/assets/layout/layout.js";
-void import(/* @vite-ignore */ systemScriptUrl).then(() => import(/* @vite-ignore */ layoutScriptUrl));

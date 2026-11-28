@@ -87,7 +87,7 @@ export function UploadLinkPanel({ inFlight, jobProgress, uploadError, linkError,
         <h3 className="text-base font-medium text-cb-text">CloakBreak upload and link input</h3>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-cb-muted">
-        Experimental. Trained on speech from a few voice cloners. Noise lowers measured accuracy; music and unseen cloners beyond Kokoro are untested.
+        Experimental. Trained on Chatterbox clones; Kokoro was held out for testing. Noise lowers measured accuracy; music and unseen cloners beyond Kokoro are untested.
       </p>
       <p className="mt-1 text-sm text-cb-muted">Analysis covers at most the first 60 seconds.</p>
 
